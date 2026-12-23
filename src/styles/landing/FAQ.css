@@ -1,0 +1,210 @@
+.green-hour-app .faq-section {
+  position: relative;
+  z-index: 25;
+  padding: var(--section-padding-y) 0;
+  background-color: transparent;
+}
+
+.green-hour-app .faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 13fr);
+  align-items: start;
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.green-hour-app .faq-header-reveal,
+.green-hour-app .faq-content,
+.green-hour-app .faq-item-reveal {
+  min-width: 0;
+}
+
+.green-hour-app .faq-header {
+  max-width: 420px;
+}
+
+.green-hour-app .faq-title {
+  margin-bottom: 16px;
+  color: var(--theme-heading);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.green-hour-app .faq-intro {
+  color: var(--theme-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.green-hour-app .faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.green-hour-app .faq-section .faq-item {
+  border-radius: 18px;
+  background-color: var(--theme-card-white-surface);
+  background-image: none;
+}
+
+.green-hour-app .faq-section .faq-item:hover {
+  transform: none;
+  box-shadow: var(--gloss-shadow);
+}
+
+.green-hour-app .faq-section .faq-item:hover:not(.faq-item--open) {
+  background-color: var(--theme-hover-surface);
+  background-image: none;
+}
+
+.green-hour-app .faq-section .faq-item--open {
+  border-color: var(--theme-icon-border);
+  background-color: var(--theme-hover-surface);
+  background-image: none;
+}
+
+.green-hour-app .faq-question-heading {
+  margin: 0;
+}
+
+.green-hour-app .faq-question {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 32px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  color: var(--theme-heading);
+  text-align: left;
+}
+
+.green-hour-app .faq-question:focus-visible {
+  outline: 2px solid var(--theme-focus);
+  outline-offset: -4px;
+}
+
+.green-hour-app .faq-question-number {
+  color: var(--theme-accent-text);
+  font-weight: 600;
+}
+
+.green-hour-app .faq-question-text {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.green-hour-app .faq-question-icon {
+  color: var(--theme-accent);
+  transition: color 0.3s ease;
+}
+
+.green-hour-app .faq-question-icon__vertical {
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.green-hour-app .faq-item--open .faq-question-icon__vertical {
+  transform: scaleY(0);
+}
+
+.green-hour-app .faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.3s ease-in-out,
+    opacity 0.3s ease-in-out,
+    visibility 0s linear 0.3s;
+}
+
+.green-hour-app .faq-item--open .faq-answer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.3s ease-in-out,
+    opacity 0.3s ease-in-out,
+    visibility 0s;
+}
+
+.green-hour-app .faq-answer__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.green-hour-app .faq-answer__text {
+  margin: 0 20px 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--theme-card-border);
+  color: var(--theme-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.green-hour-app .faq-cta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.green-hour-app .faq-cta p {
+  color: var(--theme-body);
+  font-weight: 500;
+}
+
+.green-hour-app .faq-cta .btn-primary-lime {
+  padding: 11px 20px;
+}
+
+.green-hour-app[data-theme="dark"] .faq-section .faq-item--open,
+.green-hour-app[data-theme="dark"] .faq-section .faq-item:hover:not(.faq-item--open) {
+  background-color: var(--theme-card-surface);
+}
+
+.green-hour-app[data-theme="dark"] .faq-question-icon {
+  color: var(--theme-accent);
+}
+
+@media (max-width: 1023px) {
+  .green-hour-app .faq-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .green-hour-app .faq-header {
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 560px) {
+  .green-hour-app .faq-question {
+    grid-template-columns: 26px minmax(0, 1fr) 20px;
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .green-hour-app .faq-question-text {
+    font-size: 1.05rem;
+  }
+
+  .green-hour-app .faq-answer__text {
+    margin: 0 16px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .green-hour-app .faq-item,
+  .green-hour-app .faq-answer,
+  .green-hour-app .faq-question-icon,
+  .green-hour-app .faq-question-icon__vertical {
+    transition: none;
+  }
+}
+

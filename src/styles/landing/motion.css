@@ -1,0 +1,34 @@
+/* ==========================================================================
+   GREEN HOUR ENERGY – Scroll-Driven Motion & Pointer Parallax (MOTION ONLY)
+   ========================================================================== */
+
+.green-hour-app [data-motion] {
+  translate: var(--mx-x, 0px) var(--mx-y, 0px);
+  scale: var(--mx-s, 1);
+  opacity: var(--mx-o, 1);
+  will-change: translate, scale, opacity;
+}
+
+.green-hour-app [data-motion="section"] {
+  will-change: auto;
+}
+
+.green-hour-app [data-motion="bg"] {
+  opacity: revert;
+  filter: blur(var(--mx-blur, 0px));
+  will-change: translate, scale, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .green-hour-app [data-motion] {
+    translate: 0px 0px !important;
+    scale: 1 !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .green-hour-app [data-motion="bg"] {
+    opacity: revert !important;
+  }
+}
+

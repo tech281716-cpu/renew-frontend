@@ -1,0 +1,366 @@
+/* ==========================================================================
+   ADDITIONAL SECTIONS: PROJECTS
+   ========================================================================== */
+
+.green-hour-app .projects-section {
+  position: relative;
+  z-index: 25;
+  background-color: transparent;
+  padding: var(--section-padding-y) 0;
+}
+
+.green-hour-app .projects-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: clamp(32px, 5vh, 48px);
+  flex-wrap: wrap;
+}
+
+.green-hour-app .projects-category + .projects-category {
+  margin-top: 24px;
+}
+
+.green-hour-app .projects-section > .container {
+  max-width: none;
+  padding-inline: 20px;
+}
+
+.green-hour-app .projects-category-title {
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--theme-card-border);
+  color: var(--theme-heading);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.green-hour-app .projects-title {
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  color: var(--theme-heading);
+  transition: color 0.3s ease;
+}
+
+.green-hour-app .projects-section .solutions-kicker {
+  padding: 6px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: #064E3B;
+}
+
+.green-hour-app[data-theme="dark"] .projects-section .solutions-kicker {
+  color: #E3F4EA;
+}
+
+.green-hour-app .projects-filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 999px;
+  background-color: var(--theme-filter-bg);
+  border: 1px solid var(--theme-filter-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.green-hour-app .projects-filter-btn {
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: #064E3B;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.green-hour-app[data-theme="dark"] .projects-filter-btn {
+  color: #E3F4EA;
+}
+
+.green-hour-app .projects-filter-btn--active {
+  background-color: #F5B700;
+  border-color: #F5B700;
+  color: #1F2A37;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.green-hour-app .projects-filter-btn--active:hover {
+  background-color: #FFC926;
+  border-color: #FFC926;
+  color: #1F2A37;
+  box-shadow: none;
+}
+
+.green-hour-app .projects-grid {
+  --project-gap: 20px;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  max-width: 1550px;
+  gap: var(--project-gap);
+  padding-block: 14px;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--theme-accent) var(--theme-card-border);
+}
+
+.green-hour-app .projects-grid::-webkit-scrollbar {
+  height: 8px;
+}
+
+.green-hour-app .projects-grid::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background-color: var(--theme-card-border);
+}
+
+.green-hour-app .projects-grid::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background-color: var(--theme-accent);
+}
+
+.green-hour-app .project-card {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  width: clamp(250px, 19vw, 290px);
+  min-width: clamp(250px, 19vw, 290px);
+  height: 390px;
+  flex-direction: column;
+  padding: 14px;
+  overflow: hidden;
+  border-radius: 20px;
+  color: var(--theme-body);
+  cursor: pointer;
+  scroll-snap-align: start;
+  text-align: left;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.green-hour-app .projects-section .project-card.glass {
+  border: 1px solid var(--theme-card-border);
+  border-radius: 20px;
+  background-color: var(--glass-fill);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .green-hour-app .projects-section .project-card.glass:hover {
+    transform: translateY(-4px);
+    border-color: var(--glass-hover-border);
+    box-shadow: var(--glass-shadow-hover), var(--glass-highlight);
+  }
+
+  .green-hour-app .projects-section .project-card:hover .project-card__img {
+    transform: scale(1.05);
+  }
+}
+
+.green-hour-app .projects-section .project-card.glass:active {
+  transform: scale(0.99);
+}
+
+.green-hour-app .projects-section .project-card:focus-visible {
+  outline: 3px solid var(--theme-focus);
+  outline-offset: 3px;
+}
+
+.green-hour-app .project-card__media {
+  position: relative;
+  height: 150px;
+  flex: 0 0 150px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  border-radius: 14px;
+}
+
+.green-hour-app .project-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.green-hour-app .project-card__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.green-hour-app .projects-section .project-card__badge--solar {
+  border: 1px solid var(--status-amber-border);
+  background-color: color-mix(in srgb, var(--status-amber) 24%, #FFFFFF);
+  color: #17231B;
+}
+
+.green-hour-app .projects-section .project-card__badge--wind {
+  border: 1px solid var(--status-sky-border);
+  background-color: color-mix(in srgb, var(--status-sky) 24%, #FFFFFF);
+  color: #17231B;
+}
+
+.green-hour-app .projects-section .project-card__badge--hybrid {
+  border: 1px solid var(--status-green-border);
+  background-color: color-mix(in srgb, var(--status-green) 24%, #FFFFFF);
+  color: #17231B;
+}
+
+.green-hour-app .project-card__body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  padding: 0;
+}
+
+.green-hour-app .project-card__location {
+  overflow: hidden;
+  margin-bottom: 4px;
+  color: var(--theme-body);
+  font-size: 13px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.green-hour-app .project-card__title {
+  display: -webkit-box;
+  overflow: hidden;
+  min-height: 2.5em;
+  margin-bottom: 6px;
+  color: var(--theme-heading);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.green-hour-app .project-card__metrics {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.green-hour-app .project-card__capacity {
+  color: var(--theme-heading);
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.green-hour-app .project-card__homes {
+  color: var(--theme-body);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.green-hour-app .project-card__impact {
+  margin-top: 4px;
+  color: var(--theme-body);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.green-hour-app .project-card__action {
+  display: flex;
+  width: 100%;
+  height: 44px;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.green-hour-app .contact-modal.project-details-dialog {
+  max-width: 560px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.green-hour-app .project-details-dialog__image {
+  display: block;
+  width: 100%;
+  max-height: 230px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.green-hour-app .project-details-dialog__location,
+.green-hour-app .project-details-dialog__category {
+  margin-top: 12px;
+  color: var(--theme-body);
+  font-size: 13px;
+}
+
+.green-hour-app .project-details-dialog__description {
+  margin-top: 16px;
+  color: var(--theme-body);
+  line-height: 1.55;
+}
+
+.green-hour-app .project-details-dialog__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 16px;
+  color: var(--theme-body);
+}
+
+.green-hour-app .project-details-dialog__metrics strong {
+  color: var(--theme-heading);
+  font-size: 22px;
+}
+
+@media (max-width: 599px) {
+  .green-hour-app .projects-section .solutions-kicker,
+  .green-hour-app .projects-filter-btn {
+    font-size: 13px;
+  }
+
+  .green-hour-app .projects-grid {
+    --project-gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .green-hour-app .projects-section .project-card,
+  .green-hour-app .projects-section .project-card__img {
+    transition: none;
+  }
+
+  .green-hour-app .projects-section .project-card.glass:hover,
+  .green-hour-app .projects-section .project-card:hover .project-card__img {
+    transform: none;
+  }
+}
+

@@ -1,0 +1,78 @@
+@theme {
+  --color-midnight: #14532D;
+  --color-ivory: #F4F1EA;
+  --color-amber: #86F20F;
+  --color-slate: #1E2E26;
+  --color-white: #ffffff;
+  --color-cool-grey: #485B51;
+  --color-soft-border: #D4DFD6;
+  --color-ink: #12241A;
+  --color-muted: #485B51;
+  --color-solar: #86F20F;
+  --color-border: #D4DFD6;
+  --font-heading: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --aw-canvas: #F4F1EA;
+  --aw-surface: #FAF9F5;
+  --aw-ivory: var(--aw-canvas);
+  --aw-navy: #14532D;
+  --aw-forest: var(--aw-navy);
+  --aw-ink: #12241A;
+  --aw-primary: #0F766E;
+  --aw-amber: #86F20F;
+  --aw-solar: var(--aw-amber);
+  --aw-amber-deep: #0F766E;
+  --aw-amber-soft: rgba(134, 242, 15, 0.22);
+  --aw-slate: #1E2E26;
+  --aw-white: #fff;
+  --aw-grey: #485B51;
+  --aw-muted: var(--aw-grey);
+  --aw-border: #D4DFD6;
+  --aw-content-width: 1240px;
+  --aw-radius-sm: 8px;
+  --aw-focus-ring: #0F766E;
+  --aw-focus-glow: rgba(134, 242, 15, 0.28);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 260ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --aw-nav-height: 76px;
+  --aw-nav-link-gap: clamp(16px, 2vw, 28px);
+  --aw-tap-target: 44px;
+  --aw-nav-shadow-scrolled: 0 12px 30px rgba(15, 36, 25, 0.10);
+  /* Layered z-index scale (header above page/tray, below drawers/dialogs/lightbox) */
+  --z-base: 1;
+  --z-sticky-bar: 35;
+  --z-compare-tray: 40;
+  --z-header: 55;
+  --z-header-dropdown: 58;
+  --z-pdp-sticky-bar: 65;
+  --z-drawer: 100;
+  --z-mobile-sheet: 110;
+  --z-back-to-top: 50;
+  --z-filter-drawer: 120;
+  --z-modal: 130;
+  --z-lightbox: 140;
+  --z-skip-link: 200;
+  --glass-surface: rgba(255, 255, 255, 0.72);
+  --glass-surface-strong: rgba(255, 255, 255, 0.86);
+  --glass-surface-subtle: rgba(255, 255, 255, 0.56);
+  --glass-fallback-surface: rgba(250, 249, 245, 0.96);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-border-strong: rgba(20, 83, 45, 0.16);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --glass-shadow: 0 14px 34px rgba(15, 36, 25, 0.08);
+  --glass-shadow-hover: 0 20px 44px rgba(15, 36, 25, 0.13);
+  --glass-blur: blur(16px) saturate(145%);
+  --glass-blur-mobile: blur(10px) saturate(130%);
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

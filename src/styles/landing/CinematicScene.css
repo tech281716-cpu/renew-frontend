@@ -1,0 +1,36 @@
+.green-hour-app .cinematic-track {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  background-color: transparent;
+}
+
+.green-hour-app .cinematic-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  background: transparent;
+}
+
+@media (max-width: 1023px) {
+  .green-hour-app .cinematic-track {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .green-hour-app .cinematic-sticky {
+    position: relative;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: visible;
+  }
+}
+
